@@ -42,16 +42,39 @@ export default function LoginPage() {
     return () => clearInterval(interval);
   }, [bikerSpeed]);
 
-  // Xử lý tương tác với biker
-  const handleBikerClick = () => {
+  // Tự động nói chuyện random
+  useEffect(() => {
     const messages = [
-      "Chào bạn! Đăng nhập nhanh đi! 👋",
+       "Đừng nói là không có ai hiểu mình. Ít nhất cũng có một người luôn nhìn thấu mình mà! Đó là bà chủ nhà trọ tui! 🏠",
       "Đường tình tôi thua , đường đua tôi chấp nè! 🏍️",
+      "Cuộc đời này ngắn lắm, nhưng cái nghèo thì dài lê thê. 💸",
       "Biển Đà Nẵng đẹp lắm! 🌊",
       "Bấm còi cho vui! 📯",
       "Không OT ,sếp không nể! 💼",
-      "Đường này hơi tắc, để tôi chạy chậm! 🚦",
-      "Bạn có biết bố bạn là ai không? 🤔",
+      "Ái Ái Ái!, I love you ❤️",
+      "Mấy người ế hay rảnh lắm ? 🤔",
+    ];
+    const randomTalk = setInterval(() => {
+      const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+      setMessageText(randomMessage);
+      setShowMessage(true);
+      
+      // Hiện trong 3 giây rồi ẩn
+      setTimeout(() => {
+        setShowMessage(false);
+      }, 3000);
+    }, 7000); // Nói mỗi 8 giây
+
+    return () => clearInterval(randomTalk);
+  }, []);
+
+  // Xử lý tương tác với biker khi click
+  const handleBikerClick = () => {
+    const messages = [
+      "Ê! Đừng chọc tôi nữa! 😆",
+      "Bạn click làm gì vậy? 🤔",
+      "Tôi đang bận lắm! 🏃",
+      "Để tôi dừng nghỉ chút! 😴"
     ];
     const randomMessage = messages[Math.floor(Math.random() * messages.length)];
     setMessageText(randomMessage);
@@ -61,7 +84,6 @@ export default function LoginPage() {
     setBikerSpeed(0);
     setTimeout(() => {
       setBikerSpeed(1);
-      setShowMessage(false);
     }, 3000);
   };
 
