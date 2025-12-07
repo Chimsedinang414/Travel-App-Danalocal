@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { Loader2, Navigation, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+
 declare global {
   interface Window {
     L: typeof import("leaflet") & {
@@ -36,6 +37,14 @@ export function LeafletMap({
   const [error, setError] = useState<string | null>(null)
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null)
   const [isFullscreenMode, setIsFullscreenMode] = useState(isFullscreen)
+
+  const flyToUserLocation = () => {
+  if (mapInstanceRef.current && userLocation) {
+    mapInstanceRef.current.flyTo([userLocation.lat, userLocation.lng], 15, {
+      duration: 1.5
+    })
+  }
+}
 
 
   useEffect(() => {
@@ -127,6 +136,13 @@ export function LeafletMap({
 
       setIsLoading(false)
     }
+    const flyToUserLocation = () => {
+  if (mapInstanceRef.current && userLocation) {
+    mapInstanceRef.current.flyTo([userLocation.lat, userLocation.lng], 15, {
+      duration: 1.5
+    })
+  }
+}
 
     const loadMap = async () => {
       try {
@@ -241,8 +257,18 @@ export function LeafletMap({
         )}
 
         <div ref={mapRef} className="w-full h-full" />
+        {!isLoading && userLocation && (
+  <Button
+    onClick={flyToUserLocation}
+    size="icon"
+    className="absolute bottom-6 right-6 z-[1000] bg-white hover:bg-gray-100 text-gray-700 shadow-lg border border-gray-300 rounded-lg w-12 h-12"
+    title="Bay về vị trí của bạn"
+  >
+    <Navigation className="w-5 h-5 text-blue-600" />
+  </Button>
+)}
       </div>
-
+           
       {userLocation && !isLoading && (
         <div className="px-4 py-3 bg-secondary/30 border-t border-border">
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -254,10 +280,12 @@ export function LeafletMap({
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-destructive"></div>
               <span>{destinationName}</span>
+              
             </div>
           </div>
         </div>
       )}
+      
     </div>
   )
 }

@@ -111,7 +111,7 @@ export const places: Place[] = [
     hidden: false,
     popularity: 5100,
     featured: true,
-    pro: true,
+    pro: false,
     isPremium: true, // Đánh dấu premium
   },
   {
@@ -166,6 +166,7 @@ export const places: Place[] = [
     lng: 108.2095,
     hidden: true,
     popularity: 800,
+    pro: true,
   },
   {
      id: 8,
@@ -183,6 +184,7 @@ export const places: Place[] = [
     lng: 108.1889,
     hidden: false,
     popularity: 1600,
+    pro: true,
   },
   {
   "id": 9,
