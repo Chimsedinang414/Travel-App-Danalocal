@@ -1,15 +1,18 @@
 "use client"
 
 import { useState } from "react"
-import { Clock, MapPin, Sparkles, ArrowRight, ArrowLeft } from "lucide-react"
+import { Clock, MapPin, Sparkles, ArrowRight, ArrowLeft, Zap } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ItineraryMap } from "@/components/itinerary-map"
 import { useRouter } from "next/navigation"
+import { generateSmartItinerary } from "@/lib/itinerary-algorithms"
+import { getPlacesByInterests } from "@/lib/place-database"
 
 export default function ItineraryPage() {
   const router = useRouter()
   const [showMap, setShowMap] = useState(false)
   const [itinerary, setItinerary] = useState<any[]>([])
+  const [isGenerating, setIsGenerating] = useState(false)
   
   const [formData, setFormData] = useState({
     timeSlot: "morning",
@@ -49,53 +52,52 @@ export default function ItineraryPage() {
     }))
   }
 
-  const generateItinerary = () => {
-    // DATABASE MẪU - Thay bằng API của bạn
-    const mockPlaces = {
-      morning: {
-        food: [
-          { id: 1, name: "Bánh Mì Phượng", lat: 15.8794, lng: 108.3300, type: "food", duration: 30 },
-          { id: 2, name: "Cơm Gà Bà Buội", lat: 15.8750, lng: 108.3250, type: "food", duration: 45 }
-        ],
-        culture: [
-          { id: 3, name: "Chùa Cầu", lat: 15.8783, lng: 108.3249, type: "culture", duration: 30 },
-          { id: 4, name: "Phố Cổ Hội An", lat: 15.8797, lng: 108.3267, type: "culture", duration: 60 }
-        ],
-        photo: [
-          { id: 5, name: "Cầu An Hội", lat: 15.8820, lng: 108.3310, type: "photo", duration: 20 }
-        ],
-        nature: [
-          { id: 6, name: "Rừng Dừa Bảy Mẫu", lat: 15.8900, lng: 108.3400, type: "nature", duration: 90 }
-        ]
-      }
-    }
+  const generateItinerary = async () => {
+    setIsGenerating(true)
 
-    // THUẬT TOÁN ĐƠN GIẢN
-    const selectedPlaces: any[] = []
-    const maxDuration = parseInt(formData.duration) * 60
-    let totalDuration = 0
+    // Giả lập loading
+    await new Promise(resolve => setTimeout(resolve, 1500))
 
-    // 1. Ưu tiên đồ ăn đầu tiên (nếu buổi sáng)
-    if (formData.timeSlot === "morning" && formData.interests.includes("food")) {
-      const foodPlace = mockPlaces.morning.food[0]
-      selectedPlaces.push({ ...foodPlace, order: 1 })
-      totalDuration += foodPlace.duration
-    }
+    // Lấy vị trí người dùng (hoặc dùng fallback)
+    let userLocation = { lat: 15.8797, lng: 108.3267 } // Trung tâm Hội An
 
-    // 2. Thêm các điểm khác theo sở thích
-    formData.interests.forEach(interest => {
-      if (interest !== "food" && mockPlaces.morning[interest as keyof typeof mockPlaces.morning]) {
-        const places = mockPlaces.morning[interest as keyof typeof mockPlaces.morning]
-        places.forEach((place: any) => {
-          if (totalDuration + place.duration <= maxDuration && !selectedPlaces.find(p => p.id === place.id)) {
-            selectedPlaces.push({ ...place, order: selectedPlaces.length + 1 })
-            totalDuration += place.duration
-          }
+    if (navigator.geolocation) {
+      try {
+        const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, {
+            enableHighAccuracy: true,
+            timeout: 5000
+          })
         })
+        userLocation = {
+          lat: position.coords.latitude,
+          lng: position.coords.longitude
+        }
+      } catch (err) {
+        console.log("Dùng vị trí mặc định Hội An")
       }
+    }
+
+    // Tạo user preferences từ interests
+    const userPrefs: any = {}
+    formData.interests.forEach(interest => {
+      userPrefs[interest] = 1.0 // Điểm tối đa cho sở thích đã chọn
     })
 
-    setItinerary(selectedPlaces)
+    // Lấy tất cả places theo interests
+    const allPlaces = getPlacesByInterests(formData.interests)
+
+    // Chạy thuật toán thông minh
+    const maxTime = parseInt(formData.duration) * 60 // Đổi sang phút
+    const optimizedItinerary = generateSmartItinerary(
+      userLocation,
+      allPlaces,
+      userPrefs,
+      maxTime
+    )
+
+    setItinerary(optimizedItinerary)
+    setIsGenerating(false)
     setShowMap(true)
   }
 
@@ -108,7 +110,8 @@ export default function ItineraryPage() {
             onClick={() => setShowMap(false)}
             className="mb-4"
           >
-            ← Quay lại
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Quay lại
           </Button>
           <ItineraryMap places={itinerary} />
         </div>
@@ -126,16 +129,14 @@ export default function ItineraryPage() {
           onClick={() => router.push('/')}
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          
         </Button>
 
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-4">
-            <Sparkles className="w-4 h-4" />
-            <span className="text-sm font-medium">AI Gợi ý Lịch trình</span>
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-green-400 to-emerald-400 text-white px-4 py-2 rounded-full mb-4 shadow-lg">
+            <Zap className="w-4 h-4" />
+            <span className="text-sm font-medium">Gợi ý thông minh</span>
           </div>
           <h1 className="text-3xl font-bold mb-2">Tạo lịch trình du lịch</h1>
-          <p className="text-muted-foreground">Điền thông tin để nhận gợi ý tối ưu</p>
         </div>
 
         <div className="bg-white rounded-2xl shadow-xl p-6 space-y-6">
@@ -205,16 +206,27 @@ export default function ItineraryPage() {
             </div>
           </div>
 
+       
+
           {/* Generate Button */}
           <Button
             onClick={generateItinerary}
-            disabled={formData.interests.length === 0}
+            disabled={formData.interests.length === 0 || isGenerating}
             className="w-full h-12 text-base"
             size="lg"
           >
-            <Sparkles className="w-5 h-5 mr-2" />
-            Tạo lịch trình
-            <ArrowRight className="w-5 h-5 ml-2" />
+            {isGenerating ? (
+              <>
+                <Sparkles className="w-5 h-5 mr-2 animate-spin" />
+                Đang tính đường đi...
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-5 h-5 mr-2" />
+                Tạo lịch trình thông minh
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </>
+            )}
           </Button>
         </div>
       </div>
