@@ -46,10 +46,12 @@ export default function LoginPage() {
   const handleBikerClick = () => {
     const messages = [
       "Chào bạn! Đăng nhập nhanh đi! 👋",
-      "Tôi đang trên đường giao hàng nè! 🏍️",
+      "Đường tình tôi thua , đường đua tôi chấp nè! 🏍️",
       "Biển Đà Nẵng đẹp lắm! 🌊",
       "Bấm còi cho vui! 📯",
-      "Đường này hơi tắc, để tôi chạy chậm! 🚦"
+      "Không OT ,sếp không nể! 💼",
+      "Đường này hơi tắc, để tôi chạy chậm! 🚦",
+      "Bạn có biết bố bạn là ai không? 🤔",
     ];
     const randomMessage = messages[Math.floor(Math.random() * messages.length)];
     setMessageText(randomMessage);
