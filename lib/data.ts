@@ -192,7 +192,7 @@ export const places: Place[] = [
   "tags": ["nghỉ dưỡng", "checkin", "sang trọng", "bãi biển"],
   "bookingPartners": [
     {
-      "name": "Trang chủ",
+      "name": "Website",
       "url": "https://www.ihg.com/intercontinental/hotels/gb/en/find-hotels/select-roomrate?fromRedirect=true&qSrt=sBR&qIta=99502222&icdv=99502222&qSlH=DADHA&qRms=1&qAdlt=2&qChld=0&qCiD=07&qCiMy=112025&qCoD=09&qCoMy=112025&setPMCookies=true&qSHBrC=IC&qDest=Bai%20Bac%20Marine%20Ecology,%20Danang,%20VN&srb_u=1&qRmFltr=",
       "logo": "intercontinental"
     },
