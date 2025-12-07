@@ -185,23 +185,36 @@ export const places: Place[] = [
     popularity: 1600,
   },
   {
-    id: 9,
-    name: "Bãi biển Non Nước",
-    description:
-      "Bãi biển yên tĩnh nằm phía tây thành phố, được bao quanh bởi các núi đẹp, nước xanh sạch sẽ. Là nơi tắm biển lý tưởng và có nhiều quán ăn ven biển.",
-    image: "/nonnuoc.jpg",
-    tags: ["biển", "chill", "ẩm thực"],
-    bookingPartners: [
-      { name: "Traveloka", url: "https://www.traveloka.com/non-nuoc-beach", logo: "traveloka" },
-      { name: "Agoda", url: "https://www.agoda.com/non-nuoc", logo: "agoda" },
-      { name: "Klook", url: "https://www.klook.com/non-nuoc-beach", logo: "klook" },
-    ],
-    rating: 4.4,
-    lat: 15.9744,
-    lng: 107.9689,
-    hidden: false,
-    popularity: 1900,
-  },
+  "id": 9,
+  "name": "InterContinental Đà Nẵng Sun Peninsula Resort",
+  "description": "Nghỉ dưỡng sang trọng tại khu nghỉ dưỡng 5 sao đẳng cấp thế giới, tọa lạc tại Bán đảo Sơn Trà. Nơi có kiến trúc độc đáo, bãi biển riêng tư và dịch vụ hoàn hảo, mang đến trải nghiệm nghỉ dưỡng khó quên.",
+  "image": "/intercoldential.webp",
+  "tags": ["nghỉ dưỡng", "checkin", "sang trọng", "bãi biển"],
+  "bookingPartners": [
+    {
+      "name": "Trang chủ",
+      "url": "https://www.ihg.com/intercontinental/hotels/gb/en/find-hotels/select-roomrate?fromRedirect=true&qSrt=sBR&qIta=99502222&icdv=99502222&qSlH=DADHA&qRms=1&qAdlt=2&qChld=0&qCiD=07&qCiMy=112025&qCoD=09&qCoMy=112025&setPMCookies=true&qSHBrC=IC&qDest=Bai%20Bac%20Marine%20Ecology,%20Danang,%20VN&srb_u=1&qRmFltr=",
+      "logo": "intercontinental"
+    },
+    {
+      "name": "Booking.com",
+      "url": "https://www.booking.com/hotel/vn/intercontinental-danang-sun-peninsula-resort.vi.html",
+      "logo": "booking"
+    },
+    {
+      "name": "Agoda",
+      "url": "https://www.agoda.com/vi-vn/intercontinental-danang-sun-peninsula-resort/hotel/da-nang-vn.html",
+      "logo": "agoda"
+    }
+  ],
+  "rating": 4.9,
+  "lat": 16.1265,
+  "lng": 108.2871,
+  "hidden": false,
+  "popularity": 4500,
+  "pro": true,
+  "isPremium": true
+},
   {
    id: 10,
     name: "Nhà hàng Madame Lân",
@@ -281,6 +294,7 @@ export const places: Place[] = [
     pro: true, 
     isPremium: false, 
   },
+  
 ]
 
 export const reviews: Review[] = [

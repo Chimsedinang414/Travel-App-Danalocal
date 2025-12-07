@@ -1,8 +1,13 @@
+// ============================================
+// FILE 1: components/navigation-bar.tsx
+// CẬP NHẬT: Thêm nút "Lên lịch trình"
+// ============================================
+
 "use client"
 
 import { useState } from "react"
 import Link from "next/link"
-import { Home, User, Clock, Menu, X } from "lucide-react"
+import { Home, User, Clock, Menu, X, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function NavigationBar() {
@@ -10,6 +15,7 @@ export function NavigationBar() {
 
   const navItems = [
     { icon: Home, label: "Trang chủ", href: "/" },
+    { icon: MapPin, label: "Lên lịch trình", href: "/itinerary" }, // ⭐ THÊM MỚI
     { icon: Clock, label: "Lịch sử", href: "/history" },
     { icon: User, label: "Hồ sơ", href: "/profile" },
   ]
@@ -17,12 +23,10 @@ export function NavigationBar() {
   return (
     <nav className="sticky top-0 z-50 bg-white border-b border-border shadow-sm">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        {/* Logo */}
         <Link href="/" className="font-bold text-xl text-primary">
           DanaLocal
         </Link>
 
-        {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-1">
           {navItems.map(({ icon: Icon, label, href }) => (
             <Link
@@ -36,7 +40,6 @@ export function NavigationBar() {
           ))}
         </div>
 
-        {/* Mobile Menu Button */}
         <div className="md:hidden">
           <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -44,7 +47,6 @@ export function NavigationBar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-border bg-background">
           <div className="flex flex-col">
