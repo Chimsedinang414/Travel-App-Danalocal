@@ -15,12 +15,13 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // Cho phép vào /login
-  if (pathname === "/login") {
+  // Các trang PUBLIC (không cần đăng nhập)
+  const publicPaths = ["/", "/login"];
+  if (publicPaths.includes(pathname)) {
     return NextResponse.next();
   }
 
-  // Nếu chưa login redirect về /login
+  // Tất cả các trang khác BẮT BUỘC đăng nhập
   if (!token) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
