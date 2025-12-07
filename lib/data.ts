@@ -18,7 +18,7 @@ export interface Place {
   popularity: number
   featured?: boolean
   pro?: boolean
-  isPremium?: boolean // Thêm field isPremium để dễ sử dụng
+  isPremium?: boolean // Thêm field isPremium để sử dụng
 }
 
 export interface Review {
@@ -52,7 +52,7 @@ export const places: Place[] = [
     popularity: 3500,
     featured: true,
     pro: true,
-    isPremium: true, // 👈 Đánh dấu premium
+    isPremium: true, //  Đánh dấu premium
   },
   {
    id: 2,
@@ -112,7 +112,7 @@ export const places: Place[] = [
     popularity: 5100,
     featured: true,
     pro: true,
-    isPremium: true, // 👈 Đánh dấu premium
+    isPremium: true, // Đánh dấu premium
   },
   {
      id: 5,
@@ -220,7 +220,7 @@ export const places: Place[] = [
     hidden: true,
     popularity: 2200,
     pro: true,
-    isPremium: true, // 👈 Đánh dấu premium
+    isPremium: true, // Đánh dấu premium
   },
   {
    id: 11,
@@ -259,7 +259,27 @@ export const places: Place[] = [
     hidden: true,
     popularity: 3100,
     pro: true,
-    isPremium: true, // 👈 Đánh dấu premium
+    isPremium: true, 
+  },
+  {
+    id: 13,
+    name: "HighLand Coffee Phạm Văn Đồng",
+    description:
+      "Highlands Coffee – Nơi hương vị cà phê Việt kết hợp hoàn hảo với không gian đẳng cấp và thoải mái. Thưởng thức cà phê rang xay tươi ngon cùng các món ăn nhẹ hấp dẫn trong không gian sang trọng.",
+    image: "/highland.jpg",
+    tags: ["checkin", "chill", "ăn uống"],
+    bookingPartners: [
+      { name: "Trang chủ", url: "https://www.highlandscoffee.com.vn/", logo: "highlands" },
+      { name: "ShopeeFood", url: "https://shopeefood.vn/thuong-hieu/highlands-coffee", logo: "shopeefood" },
+      { name: "GrabFood", url: "https://www.grab.com/vn/food/highlands-coffee/", logo: "grabfood" },
+    ],
+    rating: 4.7,
+    lat: 16.0633, 
+    lng: 108.2268, 
+    hidden: false, 
+    popularity: 4100,
+    pro: true, 
+    isPremium: false, 
   },
 ]
 

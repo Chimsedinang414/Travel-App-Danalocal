@@ -10,15 +10,21 @@ function convertFolder(folder) {
     const stat = fs.statSync(filePath);
 
     if (stat.isDirectory()) {
+      // Nếu là thư mục, gọi đệ quy
       convertFolder(filePath);
     } else if (/\.(jpg|jpeg|png)$/i.test(file)) {
       const newFile = filePath.replace(/\.(jpg|jpeg|png)$/i, ".webp");
 
-      sharp(filePath)
-        .webp({ quality: 80 })
-        .toFile(newFile)
-        .then(() => console.log("Converted:", newFile))
-        .catch((err) => console.error(err));
+      // Chỉ convert nếu file WebP chưa tồn tại
+      if (!fs.existsSync(newFile)) {
+        sharp(filePath)
+          .webp({ quality: 80 })
+          .toFile(newFile)
+          .then(() => console.log("Converted:", newFile))
+          .catch((err) => console.error(err));
+      } else {
+        console.log("Bỏ qua (đã tồn tại):", newFile);
+      }
     }
   });
 }
